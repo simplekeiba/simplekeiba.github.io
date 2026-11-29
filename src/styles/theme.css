@@ -20,6 +20,14 @@
   /* 締切など、見落とすと不利益が出る情報にだけ使う。#0B0B0D 上で 5.4:1（docs/spec.md §5.3・§7.3） */
   --color-alert: #E8564F;
 
+  /*
+    レース結果の2着・3着の馬名専用（1着は --gold-soft）。docs/spec.md §5.3・§4.8.2。
+    彩度を落として金より目立たせない。#0B0B0D 上で 2着 9.5:1 / 3着 8.9:1。
+    3着の赤は --alert とは別物（--alert は締切・ルール変更の告知だけに使う）
+  */
+  --color-place-2: #9DB7D5;
+  --color-place-3: #D9A0A0;
+
   --color-read-bg: #101014;
   --color-read-text: #E8E8EA;
   
