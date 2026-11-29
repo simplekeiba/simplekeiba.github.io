@@ -41,8 +41,8 @@ export interface RaceInfo {
   name: string;
   date: string;
   deadline: string;
-  /** 1〜3着馬（着順どおり）。結果が出たレースだけ持つ（`races.json` に手で追記する。docs/spec.md §4.8.2） */
-  top3?: string[];
+  /** 1着馬。結果が出たレースだけ持つ（`races.json` に手で追記する。docs/spec.md §4.8.2） */
+  winner?: string;
 }
 
 const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQamc6PIHXPn5Ln4xi7vW-_phWAh_wJxcQmJXQvIqpOAurfUQCGYfFsakA6NCg2SAvUuNYv7HjVqh4h/pub?gid=494369567&single=true&output=csv';

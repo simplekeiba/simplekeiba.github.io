@@ -32,9 +32,6 @@ const raceStatus = (race: { date: string; deadline: string }) => {
   return 'upcoming';
 };
 
-/** RACE SCHEDULE の1〜3着の馬名の色。添字は着順−1 */
-const placeColor = ['text-gold-soft', 'text-place-2', 'text-place-3'];
-
 const ctaClasses =
   'inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-soft text-ink font-bold px-8 py-4 rounded-md tracking-wide transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
 
@@ -205,29 +202,26 @@ const steps = [
         {races.map((race: RaceInfo) => {
           const status = raceStatus(race);
           return (
-            <li class="grid grid-cols-[92px_1fr_40px] md:grid-cols-[104px_1fr_40px] items-center gap-x-3 py-3 border-b border-white/10 last:border-b-0">
-              <span class="font-data tabular-nums text-text-muted text-xs md:text-sm md:row-span-2">
+            <li class="flex items-center gap-3 py-3 border-b border-white/10 last:border-b-0">
+              <span class="font-data tabular-nums text-text-muted text-xs md:text-sm shrink-0 w-[92px] md:w-[104px]">
                 {formatDateShortJa(race.date)}
               </span>
-              <span class="min-w-0 text-sm md:text-base text-text font-medium">{race.name}</span>
-              <span class={`text-xs font-data tracking-wide text-right md:row-span-2 ${status === 'next' ? 'text-gold font-bold' : 'text-text-faint'}`}>
+              {/*
+                1着馬は右の ✓ 欄ではなくレース名の下に出す。右欄は幅40pxしかなく、
+                「ゴーイントゥスカイ」のような長い馬名を入れるとモバイルでレース名が潰れるため
+              */}
+              <span class="flex-1 min-w-0">
+                <span class="block text-sm md:text-base text-text font-medium">{race.name}</span>
+                {status === 'closed' && race.winner && (
+                  <span class="block mt-0.5 text-xs md:text-sm text-text-muted">
+                    1着 <span class="text-gold-soft font-medium">{race.winner}</span>
+                  </span>
+                )}
+              </span>
+              <span class={`shrink-0 text-xs font-data tracking-wide w-10 text-right ${status === 'next' ? 'text-gold font-bold' : 'text-text-faint'}`}>
                 {status === 'next' && 'NEXT'}
                 {status === 'closed' && '✓'}
               </span>
-              {/*
-                1〜3着は横一列で並べる。モバイルではレース名の列が約190pxしかなく3頭が並ばないため、
-                日付の下から行幅いっぱいを使う。PCではレース名の真下に置く。入りきらない分だけ着順単位で折り返す。
-                色は1着 --gold-soft・2着 --place-2・3着 --place-3（docs/spec.md §4.8.2・§5.3）
-              */}
-              {status === 'closed' && race.top3 && (
-                <span class="col-span-3 md:col-span-1 md:col-start-2 mt-1 md:mt-0.5 flex flex-wrap gap-x-3 md:gap-x-4 text-xs md:text-sm text-text-muted">
-                  {race.top3.map((horse, i) => (
-                    <span class="whitespace-nowrap">
-                      {i + 1}着 <span class={`font-medium ${placeColor[i]}`}>{horse}</span>
-                    </span>
-                  ))}
-                </span>
-              )}
             </li>
           );
         })}
