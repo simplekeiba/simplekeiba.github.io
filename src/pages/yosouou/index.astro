@@ -192,6 +192,25 @@ const steps = [
     </div>
   </section>
 
+  <!--
+    ラスト3戦賞への導線（docs/spec.md §4.8.2・§4.8.8）。
+    ルールやランキングはここに書かず、専用ページへ送る
+  -->
+  <section class="border-b border-ink-line py-16 md:py-20">
+    <div class="max-w-[720px] mx-auto px-4">
+      <p class={sectionLabelClass}>SPECIAL AWARD</p>
+      <h2 class={`${sectionHeadingClass} mb-6`}>ラスト3戦賞</h2>
+      <p class="text-base md:text-lg text-text-muted leading-[1.7] mb-6">
+        朝日杯FS・ホープフルS・有馬記念の3戦だけで競う別枠の賞。<br />
+        指名した馬が1着なら、<span class="text-text font-bold">単勝オッズがそのままポイント</span>に。<br />
+        いつもの応募がそのまま対象です。
+      </p>
+      <a href="/yosouou/last3/" class="text-sm text-gold hover:text-gold-soft transition-colors underline underline-offset-4">
+        ラスト3戦賞を見る<span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </section>
+
   <!-- 5. RACE SCHEDULE -->
   <section class="py-16 md:py-20">
     <div class="max-w-[720px] mx-auto px-4">

@@ -28,6 +28,12 @@ export interface Participant {
    * 同点時の判定（1着的中数 → 2着的中数）の実装を1か所に集めるため。
    */
   rank: number | null;
+  /**
+   * ラスト3戦賞の対象3戦（朝日杯FS・ホープフルS・有馬記念）の本戦得点。
+   * 公開用シートの `r10_points` / `r11_points` / `r12_points` 列（docs/spec.md §4.8.8）。
+   * 5 なら1着的中、null なら有効な応募なし。計算は `src/lib/last3.ts`。
+   */
+  last3Points: (number | null)[];
 }
 
 export interface YosououData {
@@ -43,6 +49,11 @@ export interface RaceInfo {
   deadline: string;
   /** 1着馬。結果が出たレースだけ持つ（`races.json` に手で追記する。docs/spec.md §4.8.2） */
   winner?: string;
+  /**
+   * 1着馬の単勝確定オッズ。ラスト3戦賞の対象レースだけ持つ
+   * （結果と一緒に `races.json` に手で追記する。docs/spec.md §4.8.8）
+   */
+  winOdds?: number;
 }
 
 const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQamc6PIHXPn5Ln4xi7vW-_phWAh_wJxcQmJXQvIqpOAurfUQCGYfFsakA6NCg2SAvUuNYv7HjVqh4h/pub?gid=494369567&single=true&output=csv';
@@ -178,7 +189,8 @@ export async function fetchYosououData(): Promise<YosououData> {
           totalPoints: parsePoints(row[2]),
           firstPlaceCount: parseCount(row[7]),
           secondPlaceCount: parseCount(row[8]),
-          rank: null
+          rank: null,
+          last3Points: [parsePoints(row[9]), parsePoints(row[10]), parsePoints(row[11])]
         });
       }
 
@@ -209,6 +221,11 @@ export async function fetchYosououData(): Promise<YosououData> {
       if (fs.existsSync(CACHE_PATH)) {
         const cachedContent = fs.readFileSync(CACHE_PATH, 'utf-8');
         data = JSON.parse(cachedContent);
+        // ラスト3戦賞の列を足す前（v5.17以前）に書かれたキャッシュには last3Points が無い
+        data.participants = data.participants.map((p) => ({
+          ...p,
+          last3Points: p.last3Points ?? [null, null, null]
+        }));
       }
     } catch (readErr) {
       console.error('Failed to read yosouou-cache.json:', readErr);

@@ -1,0 +1,209 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import races from '../../data/races.json';
+import { fetchYosououData, type RaceInfo } from '../../lib/yosouou';
+import { computeLast3, formatLast3Points, formatOdds } from '../../lib/last3';
+import { formatDateShortJa, formatDeadlineJa } from '../../lib/date';
+
+const data = await fetchYosououData();
+const standings = computeLast3(data.participants, races as RaceInfo[]);
+const firstRace = standings.races[0];
+
+const formUrl = 'https://forms.gle/1r71nxcxBe35zEVE7';
+
+const h2Class = 'text-xl md:text-2xl font-display font-bold text-text mb-6 border-b border-ink-line pb-2';
+const bodyClass = 'text-base md:text-lg text-text-muted leading-relaxed';
+---
+
+<Layout
+  title="ラスト3戦賞 - 2026年下半期 G1予想最強リスナー決定戦 | シンプルKEIBA"
+  description="朝日杯FS・ホープフルS・有馬記念の3戦で競う「ラスト3戦賞」。指名した馬が1着なら、単勝オッズがそのままポイントに。本戦の順位に関係なく、有馬記念で一発逆転も狙えます。"
+>
+  <div class="max-w-3xl mx-auto px-4 py-12 md:py-16">
+    <a href="/yosouou/" class="text-sm text-gold hover:text-gold-soft transition-colors underline underline-offset-4">
+      <span aria-hidden="true">←</span> 企画トップへ戻る
+    </a>
+
+    <h1 class="mt-8 text-3xl md:text-4xl font-display font-bold text-text mb-12">ラスト3戦賞</h1>
+
+    {data.fetchFailed && (
+      <p class="mb-12 text-sm text-alert">
+        データ取得に失敗しています。現在表示されている情報は最新ではない可能性があります。
+      </p>
+    )}
+
+    {/*
+      企画の途中で増えた賞なので、ルール追加と同じ体裁で日付を示す
+      （docs/spec.md §4.8.8・§5.3。参加者が気づかないまま終わるのを防ぐ）
+    */}
+    <div class="mb-12 border-l-4 border-alert bg-alert/10 rounded-r-md px-5 py-4">
+      <p class="font-data text-xs md:text-sm font-bold text-alert tracking-widest mb-2">
+        2026.12.06　ルール追加
+      </p>
+      <p class="text-base md:text-lg font-bold text-text leading-snug mb-2">
+        最後の3戦だけで競う「ラスト3戦賞」を新設しました
+      </p>
+      <p class="text-sm md:text-base text-text-muted leading-relaxed">
+        いつもの応募がそのまま対象です。追加の応募は必要ありません。
+        本戦のポイント・順位には影響しません。
+      </p>
+    </div>
+
+    <section class="mb-12">
+      <h2 class={h2Class}>ラスト3戦賞とは</h2>
+      <p class={`${bodyClass} mb-4`}>
+        朝日杯フューチュリティステークス・ホープフルステークス・有馬記念の3戦だけで競う、本戦とは別枠の賞です。<br />
+        指名した馬が1着になると、<strong class="text-text">その馬の単勝オッズがそのままポイント</strong>になります。
+      </p>
+      <p class={bodyClass}>
+        人気薄の馬が勝てば、それだけ大きなポイントに。本戦の順位に関係なく、有馬記念での一発逆転も狙えます。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class={h2Class}>ポイント</h2>
+      <div class="bg-ink-raised rounded-lg border border-ink-line overflow-hidden max-w-sm">
+        <table class="w-full text-left border-collapse">
+          <tbody class="text-text divide-y divide-ink-line">
+            <tr>
+              <td class="px-4 py-3 bg-ink-line/30 font-medium w-28">1着</td>
+              <td class="px-4 py-3 text-gold-soft whitespace-nowrap">単勝オッズ＝ポイント</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 bg-ink-line/30 font-medium">2着以下</td>
+              <td class="px-4 py-3 font-data">0p</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="mt-6 text-base md:text-lg text-text-muted leading-relaxed space-y-1 list-none">
+        <li class="flex"><span class="mr-2">・</span>単勝<span class="font-data text-text mx-1">2.3</span>倍の馬が1着 → <span class="font-data text-gold-soft font-bold mx-1">2.3p</span></li>
+        <li class="flex"><span class="mr-2">・</span>単勝<span class="font-data text-text mx-1">10.0</span>倍の馬が1着 → <span class="font-data text-gold-soft font-bold mx-1">10.0p</span></li>
+      </ul>
+      <p class={`${bodyClass} mt-6`}>
+        オッズは、JRAが発表する単勝の確定オッズ（小数第1位まで）を使います。<br />
+        3戦の合計ポイントで順位を決めます。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class={h2Class}>対象3レース</h2>
+      <ul>
+        {standings.races.map((race) => (
+          <li class="flex items-start gap-3 py-4 border-b border-white/10 last:border-b-0">
+            <span class="font-data tabular-nums text-text-muted text-xs md:text-sm shrink-0 w-[92px] md:w-[104px] pt-0.5">
+              {formatDateShortJa(race.date)}
+            </span>
+            <span class="flex-1 min-w-0">
+              <span class="block text-sm md:text-base text-text font-medium">{race.name}</span>
+              {race.winner ? (
+                <span class="block mt-0.5 text-xs md:text-sm text-text-muted">
+                  1着 <span class="text-gold-soft font-medium">{race.winner}</span>
+                  {race.winOdds !== undefined ? (
+                    <span class="ml-2 font-data tabular-nums">単勝 {formatOdds(race.winOdds)}倍</span>
+                  ) : (
+                    <span class="ml-2">（オッズ反映待ち）</span>
+                  )}
+                </span>
+              ) : (
+                <span class="block mt-0.5 font-data text-xs md:text-sm text-gold-soft tabular-nums">
+                  締切 {formatDeadlineJa(race.deadline)}
+                </span>
+              )}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="mb-12" id="ranking">
+      <h2 class={h2Class}>ラスト3戦賞 ランキング</h2>
+      <p class="text-sm md:text-base text-text-muted mb-6">
+        応募者 <span class="font-data tabular-nums text-text font-bold">{standings.entrantCount}</span> 名
+      </p>
+
+      {!standings.started ? (
+        <p class="text-text-faint font-data text-sm tracking-widest py-10 text-center border border-ink-line rounded-lg">
+          {firstRace ? `RANKING STARTS ${formatDateShortJa(firstRace.date)}` : 'RANKING'}
+        </p>
+      ) : standings.entries.length === 0 ? (
+        <p class="text-text-muted text-sm md:text-base py-10 text-center border border-ink-line rounded-lg">
+          まだポイントを獲得した方はいません。
+        </p>
+      ) : (
+        <div class="bg-ink-raised border border-ink-line rounded-xl overflow-hidden w-full">
+          {/* 本戦のランキング表と同じく、横スクロールさせずラジオネームを折り返す（docs/spec.md §4.8.3） */}
+          <table class="w-full text-left table-fixed">
+            <thead class="bg-ink border-b border-ink-line text-xs md:text-sm text-text-faint">
+              <tr>
+                <th class="px-2 md:px-4 py-3 font-normal w-12 md:w-16 text-center">順位</th>
+                <th class="px-2 md:px-4 py-3 font-normal">ラジオネーム</th>
+                <th class="px-2 md:px-4 py-3 font-normal text-right w-20 md:w-28">ポイント</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ink-line">
+              {standings.entries.map((entry) => (
+                <tr>
+                  <td class="px-2 md:px-4 py-4 font-data text-center text-text-muted tabular-nums">{entry.rank}</td>
+                  <td class="px-2 md:px-4 py-4 break-words">
+                    <span class="block text-sm md:text-base font-bold text-text">{entry.radioName}</span>
+                    <span class="block mt-0.5 text-xs text-text-faint">的中：{entry.wonRaces.join('・')}</span>
+                  </td>
+                  <td class="px-2 md:px-4 py-4 font-data text-right text-gold-soft font-bold tabular-nums">
+                    {formatLast3Points(entry.pointsTenths)}p
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      <p class="text-xs md:text-sm text-text-faint mt-4 leading-relaxed">
+        ※ ポイントを獲得した方のみ掲載しています。
+      </p>
+      {standings.started && data.updatedAt && (
+        <p class="text-right text-sm text-text-faint mt-3">
+          最終更新：{data.updatedAt}（{data.asOfRace}）
+        </p>
+      )}
+    </section>
+
+    <section class="mb-12">
+      <h2 class={h2Class}>順位の決め方</h2>
+      <p class={`${bodyClass} mb-4`}>
+        3戦の合計ポイントが多い順です。<br />
+        合計ポイントが同じ場合は同順位とし、次の順位を飛ばします（例：1位、2位、2位、4位）。
+      </p>
+      <p class={bodyClass}>
+        最終結果で1位が複数名となった場合は、番組内で公平な抽選を行い、景品の獲得者1名を決定します。
+      </p>
+    </section>
+
+    <section class="mb-12">
+      <h2 class={h2Class}>注意事項</h2>
+      <ul class="text-base md:text-lg text-text-muted leading-relaxed space-y-2 list-none">
+        <li class="flex"><span class="mr-2 shrink-0">・</span><span>締切（レース前日23:59・受信時刻基準）を過ぎた応募は対象になりません。</span></li>
+        <li class="flex"><span class="mr-2 shrink-0">・</span><span>指名した馬が出走取消・競走除外となった場合は0pです。</span></li>
+        <li class="flex"><span class="mr-2 shrink-0">・</span><span>1着同着の場合は、その馬の単勝払戻金（100円あたり）を100で割った値をポイントとします。</span></li>
+        <li class="flex"><span class="mr-2 shrink-0">・</span><span>本戦（1着5pt・2着3pt・3着1pt）のポイント・順位には影響しません。</span></li>
+        <li class="flex"><span class="mr-2 shrink-0">・</span><span>賞品の内容は Coming Soon。決まり次第お知らせします。</span></li>
+        <li class="flex"><span class="mr-2 shrink-0">・</span><span>そのほかのルールは本戦と同じです。</span></li>
+      </ul>
+      <p class="mt-6 flex flex-col sm:flex-row gap-3 sm:gap-8">
+        <a href="/yosouou/rules/" class="text-sm text-gold hover:text-gold-soft transition-colors underline underline-offset-4">
+          本戦のルールを見る<span aria-hidden="true">→</span>
+        </a>
+        <a href="/yosouou/ranking/" class="text-sm text-gold hover:text-gold-soft transition-colors underline underline-offset-4">
+          本戦のランキングを見る<span aria-hidden="true">→</span>
+        </a>
+      </p>
+    </section>
+
+    <div class="mb-4 flex justify-center">
+      <a href={formUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-10 py-5 bg-gold hover:bg-gold-soft text-ink text-lg font-bold rounded-lg transition-colors shadow-lg">
+        予想に参加する
+      </a>
+    </div>
+  </div>
+</Layout>
