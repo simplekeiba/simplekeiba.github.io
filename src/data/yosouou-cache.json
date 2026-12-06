@@ -1,12 +1,51 @@
 {
   "participants": [
     {
+      "id": "p-011",
+      "radioName": "三島の目玉",
+      "totalPoints": 20,
+      "firstPlaceCount": 4,
+      "secondPlaceCount": 0,
+      "rank": 1,
+      "last3Points": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "p-008",
+      "radioName": "シンプルKEIBA AI予想",
+      "totalPoints": 18,
+      "firstPlaceCount": 3,
+      "secondPlaceCount": 1,
+      "rank": 2,
+      "last3Points": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
       "id": "p-034",
       "radioName": "ひもの",
       "totalPoints": 18,
       "firstPlaceCount": 3,
       "secondPlaceCount": 1,
-      "rank": 1,
+      "rank": 2,
+      "last3Points": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "p-009",
+      "radioName": "Black Thunders",
+      "totalPoints": 16,
+      "firstPlaceCount": 3,
+      "secondPlaceCount": 0,
+      "rank": 4,
       "last3Points": [
         null,
         null,
@@ -19,7 +58,7 @@
       "totalPoints": 16,
       "firstPlaceCount": 3,
       "secondPlaceCount": 0,
-      "rank": 2,
+      "rank": 4,
       "last3Points": [
         null,
         null,
@@ -32,7 +71,7 @@
       "totalPoints": 15,
       "firstPlaceCount": 3,
       "secondPlaceCount": 0,
-      "rank": 3,
+      "rank": 6,
       "last3Points": [
         null,
         null,
@@ -40,12 +79,25 @@
       ]
     },
     {
-      "id": "p-011",
-      "radioName": "三島の目玉",
-      "totalPoints": 15,
-      "firstPlaceCount": 3,
-      "secondPlaceCount": 0,
-      "rank": 3,
+      "id": "p-003",
+      "radioName": "トランキーロ",
+      "totalPoints": 14,
+      "firstPlaceCount": 2,
+      "secondPlaceCount": 1,
+      "rank": 7,
+      "last3Points": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "p-010",
+      "radioName": "ショッタン",
+      "totalPoints": 14,
+      "firstPlaceCount": 1,
+      "secondPlaceCount": 3,
+      "rank": 8,
       "last3Points": [
         null,
         null,
@@ -58,7 +110,7 @@
       "totalPoints": 13,
       "firstPlaceCount": 2,
       "secondPlaceCount": 1,
-      "rank": 5,
+      "rank": 9,
       "last3Points": [
         null,
         null,
@@ -71,7 +123,7 @@
       "totalPoints": 13,
       "firstPlaceCount": 2,
       "secondPlaceCount": 1,
-      "rank": 5,
+      "rank": 9,
       "last3Points": [
         null,
         null,
@@ -79,12 +131,12 @@
       ]
     },
     {
-      "id": "p-008",
-      "radioName": "シンプルKEIBA AI予想",
+      "id": "p-019",
+      "radioName": "しゃはる",
       "totalPoints": 13,
       "firstPlaceCount": 2,
       "secondPlaceCount": 1,
-      "rank": 5,
+      "rank": 9,
       "last3Points": [
         null,
         null,
@@ -97,19 +149,6 @@
       "totalPoints": 13,
       "firstPlaceCount": 2,
       "secondPlaceCount": 1,
-      "rank": 5,
-      "last3Points": [
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "p-009",
-      "radioName": "Black Thunders",
-      "totalPoints": 11,
-      "firstPlaceCount": 2,
-      "secondPlaceCount": 0,
       "rank": 9,
       "last3Points": [
         null,
@@ -118,12 +157,12 @@
       ]
     },
     {
-      "id": "p-010",
-      "radioName": "ショッタン",
-      "totalPoints": 11,
-      "firstPlaceCount": 1,
-      "secondPlaceCount": 2,
-      "rank": 10,
+      "id": "p-021",
+      "radioName": "ともやむくん",
+      "totalPoints": 13,
+      "firstPlaceCount": 2,
+      "secondPlaceCount": 0,
+      "rank": 13,
       "last3Points": [
         null,
         null,
@@ -131,12 +170,38 @@
       ]
     },
     {
-      "id": "p-003",
-      "radioName": "トランキーロ",
-      "totalPoints": 9,
-      "firstPlaceCount": 1,
-      "secondPlaceCount": 1,
-      "rank": 11,
+      "id": "p-024",
+      "radioName": "アルビワハヤヒデ",
+      "totalPoints": 12,
+      "firstPlaceCount": 2,
+      "secondPlaceCount": 0,
+      "rank": 14,
+      "last3Points": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "p-031",
+      "radioName": "デスピサロ",
+      "totalPoints": 12,
+      "firstPlaceCount": 2,
+      "secondPlaceCount": 0,
+      "rank": 14,
+      "last3Points": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "p-006",
+      "radioName": "メタにんじん",
+      "totalPoints": 10,
+      "firstPlaceCount": 2,
+      "secondPlaceCount": 0,
+      "rank": 16,
       "last3Points": [
         null,
         null,
@@ -149,7 +214,20 @@
       "totalPoints": 9,
       "firstPlaceCount": 1,
       "secondPlaceCount": 1,
-      "rank": 11,
+      "rank": 17,
+      "last3Points": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "p-033",
+      "radioName": "コクサンオジサン",
+      "totalPoints": 9,
+      "firstPlaceCount": 1,
+      "secondPlaceCount": 1,
+      "rank": 17,
       "last3Points": [
         null,
         null,
@@ -162,7 +240,7 @@
       "totalPoints": 8,
       "firstPlaceCount": 1,
       "secondPlaceCount": 1,
-      "rank": 13,
+      "rank": 19,
       "last3Points": [
         null,
         null,
@@ -170,25 +248,12 @@
       ]
     },
     {
-      "id": "p-019",
-      "radioName": "しゃはる",
+      "id": "p-018",
+      "radioName": "はな",
       "totalPoints": 8,
       "firstPlaceCount": 1,
       "secondPlaceCount": 1,
-      "rank": 13,
-      "last3Points": [
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "p-021",
-      "radioName": "ともやむくん",
-      "totalPoints": 8,
-      "firstPlaceCount": 1,
-      "secondPlaceCount": 0,
-      "rank": 15,
+      "rank": 19,
       "last3Points": [
         null,
         null,
@@ -201,7 +266,7 @@
       "totalPoints": 7,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 16,
+      "rank": 21,
       "last3Points": [
         null,
         null,
@@ -209,12 +274,12 @@
       ]
     },
     {
-      "id": "p-024",
-      "radioName": "アルビワハヤヒデ",
-      "totalPoints": 7,
+      "id": "p-007",
+      "radioName": "トウハタ（シンプルKEIBA）",
+      "totalPoints": 6,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 16,
+      "rank": 22,
       "last3Points": [
         null,
         null,
@@ -222,12 +287,12 @@
       ]
     },
     {
-      "id": "p-031",
-      "radioName": "デスピサロ",
-      "totalPoints": 7,
+      "id": "p-039",
+      "radioName": "わつき",
+      "totalPoints": 6,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 16,
+      "rank": 22,
       "last3Points": [
         null,
         null,
@@ -235,12 +300,12 @@
       ]
     },
     {
-      "id": "p-006",
-      "radioName": "メタにんじん",
-      "totalPoints": 5,
+      "id": "p-040",
+      "radioName": "ロン",
+      "totalPoints": 6,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 19,
+      "rank": 22,
       "last3Points": [
         null,
         null,
@@ -253,20 +318,7 @@
       "totalPoints": 5,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 19,
-      "last3Points": [
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "p-018",
-      "radioName": "はな",
-      "totalPoints": 5,
-      "firstPlaceCount": 1,
-      "secondPlaceCount": 0,
-      "rank": 19,
+      "rank": 25,
       "last3Points": [
         null,
         null,
@@ -279,7 +331,7 @@
       "totalPoints": 5,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 19,
+      "rank": 25,
       "last3Points": [
         null,
         null,
@@ -292,7 +344,20 @@
       "totalPoints": 5,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 19,
+      "rank": 25,
+      "last3Points": [
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "p-043",
+      "radioName": "ふためがわ",
+      "totalPoints": 5,
+      "firstPlaceCount": 1,
+      "secondPlaceCount": 0,
+      "rank": 25,
       "last3Points": [
         null,
         null,
@@ -305,19 +370,6 @@
       "totalPoints": 5,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 19,
-      "last3Points": [
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "p-033",
-      "radioName": "コクサンオジサン",
-      "totalPoints": 4,
-      "firstPlaceCount": 0,
-      "secondPlaceCount": 1,
       "rank": 25,
       "last3Points": [
         null,
@@ -331,7 +383,7 @@
       "totalPoints": 3,
       "firstPlaceCount": 0,
       "secondPlaceCount": 1,
-      "rank": 26,
+      "rank": 30,
       "last3Points": [
         null,
         null,
@@ -344,7 +396,7 @@
       "totalPoints": 3,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 27,
+      "rank": 31,
       "last3Points": [
         null,
         null,
@@ -357,20 +409,7 @@
       "totalPoints": 2,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 28,
-      "last3Points": [
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "p-007",
-      "radioName": "トウハタ（シンプルKEIBA）",
-      "totalPoints": 1,
-      "firstPlaceCount": 0,
-      "secondPlaceCount": 0,
-      "rank": 29,
+      "rank": 32,
       "last3Points": [
         null,
         null,
@@ -383,33 +422,7 @@
       "totalPoints": 1,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 29,
-      "last3Points": [
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "p-039",
-      "radioName": "わつき",
-      "totalPoints": 1,
-      "firstPlaceCount": 0,
-      "secondPlaceCount": 0,
-      "rank": 29,
-      "last3Points": [
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "p-040",
-      "radioName": "ロン",
-      "totalPoints": 1,
-      "firstPlaceCount": 0,
-      "secondPlaceCount": 0,
-      "rank": 29,
+      "rank": 33,
       "last3Points": [
         null,
         null,
@@ -422,7 +435,7 @@
       "totalPoints": 0,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 33,
+      "rank": 34,
       "last3Points": [
         null,
         null,
@@ -435,7 +448,7 @@
       "totalPoints": 0,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 33,
+      "rank": 34,
       "last3Points": [
         null,
         null,
@@ -448,7 +461,7 @@
       "totalPoints": 0,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 33,
+      "rank": 34,
       "last3Points": [
         null,
         null,
@@ -461,7 +474,7 @@
       "totalPoints": 0,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 33,
+      "rank": 34,
       "last3Points": [
         null,
         null,
@@ -474,7 +487,7 @@
       "totalPoints": 0,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 33,
+      "rank": 34,
       "last3Points": [
         null,
         null,
@@ -487,7 +500,7 @@
       "totalPoints": 0,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 33,
+      "rank": 34,
       "last3Points": [
         null,
         null,
@@ -500,7 +513,7 @@
       "totalPoints": 0,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 33,
+      "rank": 34,
       "last3Points": [
         null,
         null,
@@ -513,7 +526,7 @@
       "totalPoints": 0,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 33,
+      "rank": 34,
       "last3Points": [
         null,
         null,
@@ -526,7 +539,7 @@
       "totalPoints": 0,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 33,
+      "rank": 34,
       "last3Points": [
         null,
         null,
@@ -539,20 +552,7 @@
       "totalPoints": 0,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
-      "rank": 33,
-      "last3Points": [
-        null,
-        null,
-        null
-      ]
-    },
-    {
-      "id": "p-043",
-      "radioName": "ふためがわ",
-      "totalPoints": 0,
-      "firstPlaceCount": 0,
-      "secondPlaceCount": 0,
-      "rank": 33,
+      "rank": 34,
       "last3Points": [
         null,
         null,
@@ -586,7 +586,7 @@
       ]
     }
   ],
-  "updatedAt": "2026/11/29 17:10",
-  "asOfRace": "ジャパンカップ終了時点",
+  "updatedAt": "2026/12/6 15:55",
+  "asOfRace": "チャンピオンズカップ終了時点",
   "fetchFailed": false
 }
