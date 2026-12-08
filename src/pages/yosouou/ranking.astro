@@ -64,7 +64,7 @@ const formUrl = "https://forms.gle/1r71nxcxBe35zEVE7";
       {totalParticipants === 0 ? (
         <div class="bg-ink-raised border border-ink-line p-12 text-center rounded-xl">
           <p class="text-text-muted text-lg mb-6">まだ参加者がいません。第1号になりませんか？</p>
-          <a href={formUrl} target="_blank" rel="noopener noreferrer" class="inline-block bg-gold hover:bg-gold-soft text-ink-raised font-bold py-4 px-8 rounded-full transition-colors text-lg shadow-md w-full sm:w-auto">
+          <a href={formUrl} data-cta-location="ranking-top" target="_blank" rel="noopener noreferrer" class="inline-block bg-gold hover:bg-gold-soft text-ink-raised font-bold py-4 px-8 rounded-full transition-colors text-lg shadow-md w-full sm:w-auto">
             予想を応募する
           </a>
         </div>
@@ -141,7 +141,7 @@ const formUrl = "https://forms.gle/1r71nxcxBe35zEVE7";
     {totalParticipants > 0 && (
       <div class="text-center pt-8 border-t border-ink-line">
         <p class="text-text-muted mb-4">あなたのご参加をお待ちしています！</p>
-        <a href={formUrl} target="_blank" rel="noopener noreferrer" class="inline-block bg-gold hover:bg-gold-soft text-ink-raised font-bold py-4 px-8 rounded-full transition-colors text-lg shadow-md w-full sm:w-auto">
+        <a href={formUrl} data-cta-location="ranking-bottom" target="_blank" rel="noopener noreferrer" class="inline-block bg-gold hover:bg-gold-soft text-ink-raised font-bold py-4 px-8 rounded-full transition-colors text-lg shadow-md w-full sm:w-auto">
           予想を応募する
         </a>
       </div>
@@ -156,7 +156,8 @@ const formUrl = "https://forms.gle/1r71nxcxBe35zEVE7";
       </p>
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
         <a 
-          href={PLATFORM_LINKS.spotify} 
+          href={PLATFORM_LINKS.spotify}
+          data-cta-location="ranking-listen"
           target="_blank" 
           rel="noopener noreferrer"
           class="bg-[#1DB954] hover:bg-[#1ed760] text-black font-bold py-3 px-6 rounded-full w-full sm:w-auto flex items-center justify-center transition-colors"
@@ -164,7 +165,8 @@ const formUrl = "https://forms.gle/1r71nxcxBe35zEVE7";
           Spotifyで聴く
         </a>
         <a 
-          href={PLATFORM_LINKS.apple} 
+          href={PLATFORM_LINKS.apple}
+          data-cta-location="ranking-listen"
           target="_blank" 
           rel="noopener noreferrer"
           class="bg-[#872EC4] hover:bg-[#9d3ee0] text-white font-bold py-3 px-6 rounded-full w-full sm:w-auto flex items-center justify-center transition-colors"

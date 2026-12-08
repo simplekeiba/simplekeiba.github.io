@@ -1,0 +1,29 @@
+---
+/**
+ * GA4 の計測タグとクリック計測（docs/spec.md §6.1・§9）。Layout.astro の <head> で1回だけ読み込む。
+ * 測定IDが未設定（null）の間、または開発サーバーでは gtag を出力しない。
+ * クリック計測のスクリプトは常に読み込むが、gtag が無ければ何も送信しない。
+ */
+import { GA_MEASUREMENT_ID } from '../data/analytics';
+
+const measurementId = import.meta.env.PROD ? GA_MEASUREMENT_ID : null;
+---
+
+{measurementId && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+    <script is:inline define:vars={{ measurementId }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId);
+    </script>
+  </>
+)}
+
+<script>
+  import { setupTracking } from '../lib/analytics';
+  setupTracking();
+</script>

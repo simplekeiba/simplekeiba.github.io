@@ -177,6 +177,7 @@ const formatDuration = (duration: string) => {
           {recommendedEpisodes.map((ep, i) => (
             <a
               href={ep.spotifyUrl}
+              data-cta-location={`first-listen-${i + 1}`}
               target="_blank"
               rel="noopener noreferrer"
               class="flex flex-col md:flex-row md:items-center gap-3 md:gap-8 py-8 border-b border-white/10 last:border-b-0 group"
@@ -221,6 +222,7 @@ const formatDuration = (duration: string) => {
         </p>
         <a
           href={MESSAGE_FORM_URL}
+          data-cta-location="top-message"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1 text-[15px] md:text-base font-semibold text-gold hover:text-gold-soft transition-colors"

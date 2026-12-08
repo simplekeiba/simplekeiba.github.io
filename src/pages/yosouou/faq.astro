@@ -245,6 +245,7 @@ const faqSections: FaqSection[] = [
               {item.link && (
                 <a
                   href={item.link.href}
+                  data-cta-location="faq-answer"
                   target={item.link.external ? '_blank' : undefined}
                   rel={item.link.external ? 'noopener noreferrer' : undefined}
                   class="inline-flex items-center gap-1 mt-3 text-base font-semibold text-gold hover:text-gold-soft transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm"
@@ -273,6 +274,7 @@ const faqSections: FaqSection[] = [
         </a>
         <a
           href={MESSAGE_FORM_URL}
+          data-cta-location="faq-message"
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-1 text-base font-semibold text-gold hover:text-gold-soft transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm"
@@ -285,6 +287,7 @@ const faqSections: FaqSection[] = [
     <div class="mb-16 flex justify-center">
       <a
         href={formUrl}
+        data-cta-location="faq-form"
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center justify-center px-10 py-5 bg-gold hover:bg-gold-soft text-ink text-lg font-bold rounded-lg transition-colors shadow-lg"
@@ -300,10 +303,10 @@ const faqSections: FaqSection[] = [
         「難しくない競馬ポッドキャスト」をコンセプトに、競馬の楽しさをわかりやすくお届けしています。
       </p>
       <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
-        <a href={PLATFORM_LINKS.spotify} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-full font-bold text-white transition-opacity hover:opacity-90" style="background-color: #1DB954;">
+        <a href={PLATFORM_LINKS.spotify} data-cta-location="faq-listen" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-full font-bold text-white transition-opacity hover:opacity-90" style="background-color: #1DB954;">
           Spotify で聴く
         </a>
-        <a href={PLATFORM_LINKS.apple} target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-full font-bold text-white transition-opacity hover:opacity-90" style="background-color: #A341DF;">
+        <a href={PLATFORM_LINKS.apple} data-cta-location="faq-listen" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center w-full sm:w-auto px-6 py-3 rounded-full font-bold text-white transition-opacity hover:opacity-90" style="background-color: #A341DF;">
           Apple Podcasts で聴く
         </a>
       </div>

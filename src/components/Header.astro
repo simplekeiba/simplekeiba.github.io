@@ -46,6 +46,7 @@ const isActive = (href: string, external: boolean) => {
           href={item.href}
           target={item.external ? '_blank' : undefined}
           rel={item.external ? 'noopener noreferrer' : undefined}
+          data-cta-location={item.external ? 'nav' : undefined}
           class:list={[
             "text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold rounded-sm px-1 py-0.5",
             isActive(item.href, item.external) ? "text-gold" : "text-text hover:text-gold-soft"
@@ -86,6 +87,7 @@ const isActive = (href: string, external: boolean) => {
           href={item.href}
           target={item.external ? '_blank' : undefined}
           rel={item.external ? 'noopener noreferrer' : undefined}
+          data-cta-location={item.external ? 'nav-mobile' : undefined}
           class:list={[
             "block text-base font-medium py-3 px-4 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-gold focus-visible:relative z-10",
             isActive(item.href, item.external) ? "text-gold bg-ink-raised" : "text-text hover:text-gold-soft hover:bg-ink-raised transition-colors"

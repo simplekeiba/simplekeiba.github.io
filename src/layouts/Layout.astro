@@ -2,6 +2,7 @@
 import '../styles/theme.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import Analytics from '../components/Analytics.astro';
 
 interface Props {
 	title: string;
@@ -46,6 +47,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
 		<meta name="twitter:image" content={ogImage} />
+		<Analytics />
 	</head>
 	<body class="bg-ink text-text font-body min-h-screen flex flex-col">
 		<Header />
