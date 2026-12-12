@@ -108,7 +108,7 @@ const formUrl = "https://forms.gle/1r71nxcxBe35zEVE7";
                     <td class="px-1 md:px-4 py-4 font-data text-center text-text-muted tabular-nums whitespace-nowrap">
                       {record ? (
                         <>
-                          <span class="text-text font-bold">{record.first}</span><span class="text-text-faint">-</span>{record.second}<span class="text-text-faint">-</span>{record.third}<span class="text-text-faint">-</span>{record.unplaced}
+                          {record.first}<span class="text-text-faint">-</span>{record.second}<span class="text-text-faint">-</span>{record.third}<span class="text-text-faint">-</span>{record.unplaced}
                         </>
                       ) : '-'}
                     </td>
