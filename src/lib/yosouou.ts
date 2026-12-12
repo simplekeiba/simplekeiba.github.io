@@ -34,6 +34,20 @@ export interface Participant {
    * 5 なら1着的中、null なら有効な応募なし。計算は `src/lib/last3.ts`。
    */
   last3Points: (number | null)[];
+  /**
+   * 結果が出たレースのうち、締切内に応募した数。公開用シートの `scored_races` 列
+   * （docs/spec.md §4.8.3、v5.22）。成績の「着外」を出すために使う。
+   * この列を足す前のキャッシュには無いため null になり得る。
+   */
+  scoredRaces: number | null;
+}
+
+/** ランキング表の「成績」（1着-2着-3着-着外の回数） */
+export interface RaceRecord {
+  first: number;
+  second: number;
+  third: number;
+  unplaced: number;
 }
 
 export interface YosououData {
@@ -98,6 +112,29 @@ function parsePoints(raw: string | undefined): number | null {
 function parseCount(raw: string | undefined): number {
   const parsed = Number.parseInt((raw ?? '').trim(), 10);
   return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+/**
+ * ランキング表の「成績」を求める（docs/spec.md §4.8.3、v5.22）。
+ *
+ * 公開用シートは1着・2着の回数しか持たないため、3着の回数は
+ * 得点（1着5pt・2着3pt・3着1pt）から逆算する。着外は
+ * 「結果が出たレースのうち締切内に応募した数」から1〜3着を引いた残り。
+ *
+ * 有効な応募が無い参加者（得点が `-`）と、scoredRaces を持たない古いキャッシュ、
+ * および計算が合わない（負になる）場合は null を返し、表では `-` と表示する。
+ */
+export function getRecord(p: Participant): RaceRecord | null {
+  if (p.totalPoints === null || p.scoredRaces === null) return null;
+  const first = p.firstPlaceCount;
+  const second = p.secondPlaceCount;
+  const third = p.totalPoints - first * 5 - second * 3;
+  const unplaced = p.scoredRaces - first - second - third;
+  if (third < 0 || unplaced < 0) {
+    console.warn(`[yosouou] ${p.radioName} の成績が計算できません（得点${p.totalPoints}・1着${first}・2着${second}・対象${p.scoredRaces}）`);
+    return null;
+  }
+  return { first, second, third, unplaced };
 }
 
 /**
@@ -190,7 +227,8 @@ export async function fetchYosououData(): Promise<YosououData> {
           firstPlaceCount: parseCount(row[7]),
           secondPlaceCount: parseCount(row[8]),
           rank: null,
-          last3Points: [parsePoints(row[9]), parsePoints(row[10]), parsePoints(row[11])]
+          last3Points: [parsePoints(row[9]), parsePoints(row[10]), parsePoints(row[11])],
+          scoredRaces: parsePoints(row[12])
         });
       }
 
@@ -224,7 +262,9 @@ export async function fetchYosououData(): Promise<YosououData> {
         // ラスト3戦賞の列を足す前（v5.17以前）に書かれたキャッシュには last3Points が無い
         data.participants = data.participants.map((p) => ({
           ...p,
-          last3Points: p.last3Points ?? [null, null, null]
+          last3Points: p.last3Points ?? [null, null, null],
+          // 成績の列（scored_races）を足す前（v5.21以前）のキャッシュには scoredRaces が無い
+          scoredRaces: p.scoredRaces ?? null
         }));
       }
     } catch (readErr) {

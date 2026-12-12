@@ -4,6 +4,7 @@ import {
   fetchYosououData,
   isBeforeFirstAggregation,
   getFirstAggregationDate,
+  getRecord,
 } from '../../lib/yosouou';
 import { formatRaceDateJa } from '../../lib/date';
 import { PLATFORM_LINKS } from '../../data/links';
@@ -76,43 +77,50 @@ const formUrl = "https://forms.gle/1r71nxcxBe35zEVE7";
               残りの幅をラジオネームに回して折り返させる。nowrap にすると
               「さきちゃん（シンプルKEIBA）」のような長い名前で表が画面幅を超え、
               モバイルで順位やポイントが見えなくなる。
-              1着・2着の列は同ポイント時の順位の根拠を見せるためのもの（v5.13）。
+              成績の列（1着-2着-3着-着外）は同ポイント時の順位の根拠を見せるためのもの（v5.22）。
+              見出しの「1着-2着-3着-着外」が折り返して「外」だけ落ちないよう nowrap にする。
             */}
             <table class="w-full text-left table-fixed">
               <thead class="bg-ink border-b border-ink-line text-xs md:text-sm text-text-faint">
                 <tr>
-                  <th class="px-2 md:px-4 py-3 font-normal w-12 md:w-16 text-center">順位</th>
+                  <th class="px-1 md:px-4 py-3 font-normal w-10 md:w-16 text-center">順位</th>
                   <th class="px-2 md:px-4 py-3 font-normal">ラジオネーム</th>
-                  <th class="px-2 md:px-4 py-3 font-normal text-right w-16 md:w-24">ポイント</th>
-                  <th class="px-1 md:px-4 py-3 font-normal text-center w-10 md:w-20">1着</th>
-                  <th class="px-1 md:px-4 py-3 font-normal text-center w-10 md:w-20">2着</th>
+                  <th class="px-1 md:px-4 py-3 font-normal text-right w-10 md:w-24">pt</th>
+                  <th class="px-1 md:px-4 py-2 font-normal text-center w-[104px] md:w-40 leading-tight whitespace-nowrap">
+                    成績<br /><span class="text-[11px] md:text-xs">1着-2着-3着-着外</span>
+                  </th>
                 </tr>
               </thead>
               <tbody class="divide-y divide-ink-line">
-                {data.participants.map((p) => (
+                {data.participants.map((p) => {
+                  const record = getRecord(p);
+                  return (
                   <tr class="hover:bg-ink/50 transition-colors">
-                    <td class="px-2 md:px-4 py-4 font-data text-center text-text-muted tabular-nums">
+                    <td class="px-1 md:px-4 py-4 font-data text-center text-text-muted tabular-nums">
                       {p.rank ?? '-'}
                     </td>
                     <td class="px-2 md:px-4 py-4 text-sm md:text-base font-bold text-white break-words">
                       {p.radioName}
                     </td>
-                    <td class="px-2 md:px-4 py-4 font-data text-right text-gold-soft font-bold tabular-nums">
+                    <td class="px-1 md:px-4 py-4 font-data text-right text-gold-soft font-bold tabular-nums">
                       {p.totalPoints ?? '-'}
                     </td>
-                    <td class="px-1 md:px-4 py-4 font-data text-center text-text-muted tabular-nums">
-                      {p.totalPoints === null ? '-' : p.firstPlaceCount}
-                    </td>
-                    <td class="px-1 md:px-4 py-4 font-data text-center text-text-muted tabular-nums">
-                      {p.totalPoints === null ? '-' : p.secondPlaceCount}
+                    <td class="px-1 md:px-4 py-4 font-data text-center text-text-muted tabular-nums whitespace-nowrap">
+                      {record ? (
+                        <>
+                          <span class="text-text font-bold">{record.first}</span><span class="text-text-faint">-</span>{record.second}<span class="text-text-faint">-</span>{record.third}<span class="text-text-faint">-</span>{record.unplaced}
+                        </>
+                      ) : '-'}
                     </td>
                   </tr>
-                ))}
+                  );
+                })}
               </tbody>
             </table>
           </div>
           <p class="text-xs md:text-sm text-text-faint mt-4 leading-relaxed">
-            ※「1着」「2着」は、その着順の馬を当てた回数です。同ポイントの場合は、1着的中数、2着的中数の順に比較して順位を決定します。
+            ※ 成績は「1着-2着-3着-着外」の回数です（着外＝応募したが3着以内に入らなかったレース）。<br />
+            ※ 同ポイントの場合は、1着の回数、2着の回数の順に比較して順位を決定します。
           </p>
           {hasPending && (
             <p class="text-sm text-text-muted mt-4 leading-relaxed">
