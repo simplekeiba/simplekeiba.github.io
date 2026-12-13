@@ -15,9 +15,9 @@
       "scoredRaces": 7
     },
     {
-      "id": "p-008",
-      "radioName": "シンプルKEIBA AI予想",
-      "totalPoints": 18,
+      "id": "p-003",
+      "radioName": "トランキーロ",
+      "totalPoints": 19,
       "firstPlaceCount": 3,
       "secondPlaceCount": 1,
       "rank": 2,
@@ -26,7 +26,21 @@
         null,
         null
       ],
-      "scoredRaces": 8
+      "scoredRaces": 9
+    },
+    {
+      "id": "p-008",
+      "radioName": "シンプルKEIBA AI予想",
+      "totalPoints": 19,
+      "firstPlaceCount": 3,
+      "secondPlaceCount": 1,
+      "rank": 2,
+      "last3Points": [
+        null,
+        null,
+        null
+      ],
+      "scoredRaces": 9
     },
     {
       "id": "p-034",
@@ -34,46 +48,32 @@
       "totalPoints": 18,
       "firstPlaceCount": 3,
       "secondPlaceCount": 1,
-      "rank": 2,
+      "rank": 4,
       "last3Points": [
         null,
         null,
         null
       ],
-      "scoredRaces": 6
+      "scoredRaces": 7
+    },
+    {
+      "id": "p-021",
+      "radioName": "ともやむくん",
+      "totalPoints": 18,
+      "firstPlaceCount": 3,
+      "secondPlaceCount": 0,
+      "rank": 5,
+      "last3Points": [
+        null,
+        null,
+        null
+      ],
+      "scoredRaces": 9
     },
     {
       "id": "p-009",
       "radioName": "Black Thunders",
-      "totalPoints": 16,
-      "firstPlaceCount": 3,
-      "secondPlaceCount": 0,
-      "rank": 4,
-      "last3Points": [
-        null,
-        null,
-        null
-      ],
-      "scoredRaces": 7
-    },
-    {
-      "id": "p-027",
-      "radioName": "さきちゃん（シンプルKEIBA）",
-      "totalPoints": 16,
-      "firstPlaceCount": 3,
-      "secondPlaceCount": 0,
-      "rank": 4,
-      "last3Points": [
-        null,
-        null,
-        null
-      ],
-      "scoredRaces": 7
-    },
-    {
-      "id": "p-002",
-      "radioName": "ゆうと🍨",
-      "totalPoints": 15,
+      "totalPoints": 17,
       "firstPlaceCount": 3,
       "secondPlaceCount": 0,
       "rank": 6,
@@ -85,12 +85,54 @@
       "scoredRaces": 8
     },
     {
-      "id": "p-003",
-      "radioName": "トランキーロ",
-      "totalPoints": 14,
-      "firstPlaceCount": 2,
-      "secondPlaceCount": 1,
-      "rank": 7,
+      "id": "p-024",
+      "radioName": "アルビワハヤヒデ",
+      "totalPoints": 17,
+      "firstPlaceCount": 3,
+      "secondPlaceCount": 0,
+      "rank": 6,
+      "last3Points": [
+        null,
+        null,
+        null
+      ],
+      "scoredRaces": 9
+    },
+    {
+      "id": "p-031",
+      "radioName": "デスピサロ",
+      "totalPoints": 17,
+      "firstPlaceCount": 3,
+      "secondPlaceCount": 0,
+      "rank": 6,
+      "last3Points": [
+        null,
+        null,
+        null
+      ],
+      "scoredRaces": 8
+    },
+    {
+      "id": "p-002",
+      "radioName": "ゆうと🍨",
+      "totalPoints": 16,
+      "firstPlaceCount": 3,
+      "secondPlaceCount": 0,
+      "rank": 9,
+      "last3Points": [
+        null,
+        null,
+        null
+      ],
+      "scoredRaces": 9
+    },
+    {
+      "id": "p-027",
+      "radioName": "さきちゃん（シンプルKEIBA）",
+      "totalPoints": 16,
+      "firstPlaceCount": 3,
+      "secondPlaceCount": 0,
+      "rank": 9,
       "last3Points": [
         null,
         null,
@@ -101,24 +143,38 @@
     {
       "id": "p-010",
       "radioName": "ショッタン",
-      "totalPoints": 14,
+      "totalPoints": 15,
       "firstPlaceCount": 1,
       "secondPlaceCount": 3,
-      "rank": 8,
+      "rank": 11,
       "last3Points": [
         null,
         null,
         null
       ],
-      "scoredRaces": 7
+      "scoredRaces": 8
     },
     {
       "id": "p-001",
       "radioName": "ねぎ",
-      "totalPoints": 13,
+      "totalPoints": 14,
       "firstPlaceCount": 2,
       "secondPlaceCount": 1,
-      "rank": 9,
+      "rank": 12,
+      "last3Points": [
+        null,
+        null,
+        null
+      ],
+      "scoredRaces": 9
+    },
+    {
+      "id": "p-023",
+      "radioName": "ラディッシュ",
+      "totalPoints": 14,
+      "firstPlaceCount": 2,
+      "secondPlaceCount": 1,
+      "rank": 12,
       "last3Points": [
         null,
         null,
@@ -132,13 +188,13 @@
       "totalPoints": 13,
       "firstPlaceCount": 2,
       "secondPlaceCount": 1,
-      "rank": 9,
+      "rank": 14,
       "last3Points": [
         null,
         null,
         0
       ],
-      "scoredRaces": 7
+      "scoredRaces": 8
     },
     {
       "id": "p-019",
@@ -146,69 +202,41 @@
       "totalPoints": 13,
       "firstPlaceCount": 2,
       "secondPlaceCount": 1,
-      "rank": 9,
-      "last3Points": [
-        null,
-        null,
-        null
-      ],
-      "scoredRaces": 8
-    },
-    {
-      "id": "p-023",
-      "radioName": "ラディッシュ",
-      "totalPoints": 13,
-      "firstPlaceCount": 2,
-      "secondPlaceCount": 1,
-      "rank": 9,
-      "last3Points": [
-        null,
-        null,
-        null
-      ],
-      "scoredRaces": 7
-    },
-    {
-      "id": "p-021",
-      "radioName": "ともやむくん",
-      "totalPoints": 13,
-      "firstPlaceCount": 2,
-      "secondPlaceCount": 0,
-      "rank": 13,
-      "last3Points": [
-        null,
-        null,
-        null
-      ],
-      "scoredRaces": 8
-    },
-    {
-      "id": "p-024",
-      "radioName": "アルビワハヤヒデ",
-      "totalPoints": 12,
-      "firstPlaceCount": 2,
-      "secondPlaceCount": 0,
       "rank": 14,
       "last3Points": [
-        null,
+        0,
         null,
         null
       ],
       "scoredRaces": 8
     },
     {
-      "id": "p-031",
-      "radioName": "デスピサロ",
-      "totalPoints": 12,
+      "id": "p-007",
+      "radioName": "トウハタ（シンプルKEIBA）",
+      "totalPoints": 11,
       "firstPlaceCount": 2,
       "secondPlaceCount": 0,
-      "rank": 14,
+      "rank": 16,
       "last3Points": [
         null,
         null,
         null
       ],
-      "scoredRaces": 7
+      "scoredRaces": 9
+    },
+    {
+      "id": "p-039",
+      "radioName": "わつき",
+      "totalPoints": 11,
+      "firstPlaceCount": 2,
+      "secondPlaceCount": 0,
+      "rank": 16,
+      "last3Points": [
+        0,
+        null,
+        null
+      ],
+      "scoredRaces": 3
     },
     {
       "id": "p-006",
@@ -216,7 +244,21 @@
       "totalPoints": 10,
       "firstPlaceCount": 2,
       "secondPlaceCount": 0,
-      "rank": 16,
+      "rank": 18,
+      "last3Points": [
+        null,
+        null,
+        null
+      ],
+      "scoredRaces": 9
+    },
+    {
+      "id": "p-033",
+      "radioName": "コクサンオジサン",
+      "totalPoints": 10,
+      "firstPlaceCount": 1,
+      "secondPlaceCount": 1,
+      "rank": 19,
       "last3Points": [
         null,
         null,
@@ -230,27 +272,13 @@
       "totalPoints": 9,
       "firstPlaceCount": 1,
       "secondPlaceCount": 1,
-      "rank": 17,
+      "rank": 20,
       "last3Points": [
         null,
         null,
         null
       ],
-      "scoredRaces": 8
-    },
-    {
-      "id": "p-033",
-      "radioName": "コクサンオジサン",
-      "totalPoints": 9,
-      "firstPlaceCount": 1,
-      "secondPlaceCount": 1,
-      "rank": 17,
-      "last3Points": [
-        null,
-        null,
-        null
-      ],
-      "scoredRaces": 7
+      "scoredRaces": 9
     },
     {
       "id": "p-005",
@@ -258,7 +286,7 @@
       "totalPoints": 8,
       "firstPlaceCount": 1,
       "secondPlaceCount": 1,
-      "rank": 19,
+      "rank": 21,
       "last3Points": [
         null,
         null,
@@ -272,13 +300,13 @@
       "totalPoints": 8,
       "firstPlaceCount": 1,
       "secondPlaceCount": 1,
-      "rank": 19,
+      "rank": 21,
       "last3Points": [
         null,
         null,
         null
       ],
-      "scoredRaces": 8
+      "scoredRaces": 9
     },
     {
       "id": "p-014",
@@ -286,21 +314,7 @@
       "totalPoints": 7,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 21,
-      "last3Points": [
-        null,
-        null,
-        null
-      ],
-      "scoredRaces": 7
-    },
-    {
-      "id": "p-007",
-      "radioName": "トウハタ（シンプルKEIBA）",
-      "totalPoints": 6,
-      "firstPlaceCount": 1,
-      "secondPlaceCount": 0,
-      "rank": 22,
+      "rank": 23,
       "last3Points": [
         null,
         null,
@@ -309,32 +323,32 @@
       "scoredRaces": 8
     },
     {
-      "id": "p-039",
-      "radioName": "わつき",
-      "totalPoints": 6,
-      "firstPlaceCount": 1,
-      "secondPlaceCount": 0,
-      "rank": 22,
-      "last3Points": [
-        null,
-        null,
-        null
-      ],
-      "scoredRaces": 2
-    },
-    {
       "id": "p-040",
       "radioName": "ロン",
-      "totalPoints": 6,
+      "totalPoints": 7,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 22,
+      "rank": 23,
       "last3Points": [
         null,
         null,
         null
       ],
-      "scoredRaces": 4
+      "scoredRaces": 5
+    },
+    {
+      "id": "p-020",
+      "radioName": "オサカナ",
+      "totalPoints": 6,
+      "firstPlaceCount": 1,
+      "secondPlaceCount": 0,
+      "rank": 25,
+      "last3Points": [
+        null,
+        null,
+        null
+      ],
+      "scoredRaces": 8
     },
     {
       "id": "p-012",
@@ -342,7 +356,7 @@
       "totalPoints": 5,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 25,
+      "rank": 26,
       "last3Points": [
         null,
         null,
@@ -356,7 +370,7 @@
       "totalPoints": 5,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 25,
+      "rank": 26,
       "last3Points": [
         null,
         null,
@@ -370,13 +384,13 @@
       "totalPoints": 5,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 25,
+      "rank": 26,
       "last3Points": [
         null,
         null,
         null
       ],
-      "scoredRaces": 5
+      "scoredRaces": 6
     },
     {
       "id": "p-043",
@@ -384,7 +398,7 @@
       "totalPoints": 5,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 25,
+      "rank": 26,
       "last3Points": [
         null,
         null,
@@ -398,32 +412,18 @@
       "totalPoints": 5,
       "firstPlaceCount": 1,
       "secondPlaceCount": 0,
-      "rank": 25,
+      "rank": 26,
       "last3Points": [
         null,
         null,
         null
       ],
-      "scoredRaces": 1
-    },
-    {
-      "id": "p-045",
-      "radioName": "りっこ",
-      "totalPoints": 3,
-      "firstPlaceCount": 0,
-      "secondPlaceCount": 1,
-      "rank": 30,
-      "last3Points": [
-        null,
-        null,
-        null
-      ],
-      "scoredRaces": 1
+      "scoredRaces": 2
     },
     {
       "id": "p-017",
       "radioName": "かおり",
-      "totalPoints": 3,
+      "totalPoints": 4,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
       "rank": 31,
@@ -432,26 +432,26 @@
         null,
         null
       ],
-      "scoredRaces": 8
+      "scoredRaces": 9
     },
     {
-      "id": "p-022",
-      "radioName": "はるまきとかげ",
-      "totalPoints": 2,
+      "id": "p-045",
+      "radioName": "りっこ",
+      "totalPoints": 3,
       "firstPlaceCount": 0,
-      "secondPlaceCount": 0,
+      "secondPlaceCount": 1,
       "rank": 32,
       "last3Points": [
         null,
         null,
         null
       ],
-      "scoredRaces": 6
+      "scoredRaces": 1
     },
     {
-      "id": "p-020",
-      "radioName": "オサカナ",
-      "totalPoints": 1,
+      "id": "p-022",
+      "radioName": "はるまきとかげ",
+      "totalPoints": 2,
       "firstPlaceCount": 0,
       "secondPlaceCount": 0,
       "rank": 33,
@@ -460,7 +460,7 @@
         null,
         null
       ],
-      "scoredRaces": 7
+      "scoredRaces": 6
     },
     {
       "id": "p-015",
@@ -631,7 +631,7 @@
       "scoredRaces": 0
     }
   ],
-  "updatedAt": "2026/12/6 15:55",
-  "asOfRace": "チャンピオンズカップ終了時点",
+  "updatedAt": "2026/12/13 22:52",
+  "asOfRace": "阪神ジュベナイルフィリーズ終了時点",
   "fetchFailed": false
 }
