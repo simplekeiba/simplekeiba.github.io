@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Layout from '../../layouts/Layout.astro';
 import yosououBanner from '../../assets/carousel-yosouou.png';
 import races from '../../data/races.json';
+import { PRIZES, PRIZE_CONTACT_X, PRIZE_CONTACT_DEADLINE } from '../../data/prizes';
 import {
   fetchYosououData,
   getNextRace,
@@ -146,6 +147,61 @@ const steps = [
         <span>途中参加OK</span>
         <span>締切前なら変更OK</span>
       </p>
+    </div>
+  </section>
+
+  <!--
+    PRIZE（docs/spec.md §4.8.2、v5.24）。景品のデータは src/data/prizes.ts。
+    「遊び方 → もらえるもの → 今の順位」の順に読ませるため、HOW TO PLAY の直後に置く
+  -->
+  <section class="border-b border-ink-line py-16 md:py-20">
+    <div class="max-w-[720px] mx-auto px-4">
+      <p class={sectionLabelClass}>PRIZE</p>
+      <h2 class={`${sectionHeadingClass} mb-10`}>景品</h2>
+
+      <div class="divide-y divide-ink-line">
+        {PRIZES.map((prize) => (
+          <div class={`py-8 first:pt-0 ${prize.photos.length > 0 ? 'md:grid md:grid-cols-2 md:gap-8 md:items-center' : ''}`}>
+            {prize.photos.length > 0 && (
+              <div class="grid grid-cols-2 grid-rows-2 gap-2 aspect-[4/3] mb-6 md:mb-0">
+                {prize.photos.slice(0, 3).map((photo, i) => (
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    widths={i === 0 ? [360, 720] : [240, 480]}
+                    sizes="(min-width: 768px) 180px, 50vw"
+                    class={`w-full h-full object-cover rounded-md border border-ink-line ${i === 0 ? 'row-span-2' : ''}`}
+                  />
+                ))}
+              </div>
+            )}
+            <div>
+              <p class="text-xs font-bold text-gold-soft tracking-wide mb-2">
+                {prize.award}<span class="text-text-muted font-normal">（{prize.winners}名）</span>
+              </p>
+              <p class="text-lg md:text-xl font-bold text-text leading-snug mb-2">
+                {prize.name ?? '{{TODO: 景品の名前}}'}
+              </p>
+              {prize.description && (
+                <p class="text-sm text-text-muted leading-relaxed">{prize.description}</p>
+              )}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <ul class="mt-8 pt-6 border-t border-ink-line space-y-1 text-xs md:text-sm text-text-muted leading-relaxed">
+        <li>※ 1位が複数名の場合は、番組内の抽選で1名を決定します。</li>
+        <li>※ 送料は運営が負担します。</li>
+        <li>
+          ※ 当選された方は、{PRIZE_CONTACT_DEADLINE}までに公式X（<a
+            href={`https://x.com/${PRIZE_CONTACT_X}`}
+            target="_blank"
+            rel="noopener"
+            class="text-gold hover:text-gold-soft underline underline-offset-4 transition-colors"
+          >@{PRIZE_CONTACT_X}</a>）へDMでご連絡ください。
+        </li>
+      </ul>
     </div>
   </section>
 
