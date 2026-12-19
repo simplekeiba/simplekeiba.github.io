@@ -170,7 +170,7 @@ const steps = [
                     alt={photo.alt}
                     widths={i === 0 ? [360, 720] : [240, 480]}
                     sizes="(min-width: 768px) 180px, 50vw"
-                    class={`w-full h-full ${prize.photoFit === 'contain' ? 'object-contain bg-ink' : 'object-cover'} rounded-md border border-ink-line ${i === 0 ? 'row-span-2' : ''}`}
+                    class={`w-full h-full ${prize.photoFit === 'contain' ? 'object-contain bg-ink' : 'object-cover'} rounded-md border border-ink-line ${i === 0 || prize.photos.length === 2 ? 'row-span-2' : ''}`}
                   />
                 ))}
               </div>
